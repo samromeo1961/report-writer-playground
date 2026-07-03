@@ -11,13 +11,22 @@
         --rw-text: #1e293b; --rw-text-muted: #64748b; --rw-text-faint: #94a3b8; --rw-accent: #2f6fed;
         --rw-accent-weak: #eef3ff; --rw-input-bg: #f1f3f6; --rw-input-border: #d7dce4;
       }
+      /* Dark theme — mirrors the designer's dark tokens (styles.ts) for the shell
+         around it. Toggled by data-rw-theme="dark" on <html> (persisted, ◐ button). */
+      html[data-rw-theme="dark"] {
+        --rw-bg-app: #15181e; --rw-surface: #20242c; --rw-border: #2e3440;
+        --rw-text: #e2e6ee; --rw-text-muted: #9aa3b2; --rw-text-faint: #6b7280; --rw-accent: #5b8def;
+        --rw-accent-weak: #243654; --rw-input-bg: #272c36; --rw-input-border: #3d4452;
+      }
       * { box-sizing: border-box; }
-      html, body { margin: 0; height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif; }
+      html, body { margin: 0; height: 100%; font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+        background: var(--rw-surface); color: var(--rw-text); }
       #app { display: flex; flex-direction: column; height: 100%; }
 
       /* A slim, tinted title strip — visually subordinate to the white ribbon below it. */
       .appbar { display: flex; align-items: center; gap: 14px; padding: 5px 16px;
         background: #f1f5f9; border-bottom: 1px solid var(--rw-border); flex: 0 0 auto; }
+      html[data-rw-theme="dark"] .appbar { background: #1a1e25; }
       .appbar .brand { font-size: 13px; font-weight: 600; color: var(--rw-text); letter-spacing: .01em; }
       .appbar .spacer { flex: 1; }
       .appbar .meta { font-size: 12px; color: var(--rw-text-muted); }
@@ -43,6 +52,18 @@
       .exbtn.png { color: #7c3aed; border-color: #7c3aed; }
       .exbtn.png:hover { background: #7c3aed; color: #fff; }
       .exbtn:disabled { opacity: .5; cursor: default; }
+      /* Dark: lift the resting outline colours for contrast (hover fills stay). */
+      html[data-rw-theme="dark"] .modes button.active { box-shadow: 0 0 0 1px rgba(91,141,239,.5), 0 1px 2px rgba(0,0,0,.4); }
+      html[data-rw-theme="dark"] .exbtn.xlsx { color: #2eb87a; border-color: #2eb87a; }
+      html[data-rw-theme="dark"] .exbtn.docx { color: #7ba7e8; border-color: #7ba7e8; }
+      html[data-rw-theme="dark"] .exbtn.csv { color: #9aa3b2; border-color: #3d4452; }
+      html[data-rw-theme="dark"] .exbtn.png { color: #a78bfa; border-color: #a78bfa; }
+      html[data-rw-theme="dark"] .exbtn.help { color: #9aa3b2; border-color: #3d4452; }
+      /* Theme toggle: a quiet icon button. */
+      .exbtn.theme { color: #475569; border-color: #cbd5e1; min-width: 34px; padding: 6px 8px; }
+      .exbtn.theme:hover { background: #475569; color: #fff; border-color: #475569; }
+      html[data-rw-theme="dark"] .exbtn.theme { color: #e0c36a; border-color: #3d4452; }
+      html[data-rw-theme="dark"] .exbtn.theme:hover { background: #272c36; color: #f3d992; border-color: #4a5262; }
       /* Templates (merge) tab */
       #templates { overflow: auto; padding: 20px 24px; }
       .tpl-wrap { display: grid; grid-template-columns: 320px 1fr; gap: 28px; max-width: 1100px; }
@@ -85,7 +106,7 @@
       .rw-aside-collapse { position: absolute; top: 50%; right: -12px; transform: translateY(-50%); z-index: 6;
         width: 13px; height: 46px; display: inline-flex; align-items: center; justify-content: center;
         border: 1px solid var(--rw-border-strong, #cbd5e1); border-left: 0; border-radius: 0 7px 7px 0;
-        background: #fff; color: var(--rw-text-muted, #64748b); cursor: pointer; font-size: 11px; line-height: 1;
+        background: var(--rw-surface, #fff); color: var(--rw-text-muted, #64748b); cursor: pointer; font-size: 11px; line-height: 1;
         box-shadow: 1px 0 3px rgba(15,23,42,.10); padding: 0; }
       .rw-aside-collapse:hover { color: var(--rw-accent, #2f6fed); border-color: var(--rw-accent, #2f6fed); }
       .rw-aside .aside-sec { border-bottom: 1px solid var(--rw-border, #e2e8f0); }
@@ -101,9 +122,9 @@
       .rw-aside .rw-pfield { display: flex; flex-direction: column; gap: 3px; }
       .rw-aside .rw-pfield label { font-size: 11.5px; color: var(--rw-text-muted, #64748b); }
       .rw-aside .rw-pfield input { font-size: 12.5px; padding: 5px 8px; border: 1px solid var(--rw-border-strong, #cbd5e1);
-        border-radius: 6px; background: #fff; color: var(--rw-text, #1e293b); }
+        border-radius: 6px; background: var(--rw-surface, #fff); color: var(--rw-text, #1e293b); }
       .rw-aside .rw-aside-btn { font-size: 12px; padding: 2px 7px; border: 1px solid var(--rw-border-strong, #cbd5e1);
-        background: #fff; color: var(--rw-text-muted, #64748b); border-radius: 6px; cursor: pointer; }
+        background: var(--rw-surface, #fff); color: var(--rw-text-muted, #64748b); border-radius: 6px; cursor: pointer; }
       .rw-aside .rw-aside-btn:hover { background: var(--rw-accent-weak, #eef3ff); border-color: var(--rw-accent, #2f6fed); }
       .rw-aside .rw-empty { color: var(--rw-text-muted, #94a3b8); font-style: italic; padding: 2px 8px; }
 
@@ -149,9 +170,13 @@
       /* Workspace holds the panels and the Help drawer (positioned within it). */
       .workarea { flex: 1 1 auto; min-height: 0; position: relative; display: flex; flex-direction: column; }
       /* Help slide-out: non-modal drawer from the right — read help while designing. */
+      /* The doc body itself stays a light "document" surface in both themes (its
+         typography is authored light, like reading a PDF); only the chrome flips. */
       .help-drawer { position: absolute; top: 0; right: 0; bottom: 0; width: min(460px, 92vw);
         background: #fcfcfd; border-left: 1px solid var(--rw-border); box-shadow: -8px 0 28px rgba(15,23,42,.14);
         transform: translateX(100%); transition: transform .22s ease; z-index: 20; display: flex; flex-direction: column; }
+      html[data-rw-theme="dark"] .help-drawer { box-shadow: -8px 0 28px rgba(0,0,0,.55); }
+      html[data-rw-theme="dark"] .help-drawer-head { background: var(--rw-surface); }
       .help-drawer.open { transform: translateX(0); }
       /* Left-edge grip: drag to resize the drawer's width. */
       .help-drawer-resize { position: absolute; left: -4px; top: 0; bottom: 0; width: 10px; cursor: ew-resize;
@@ -217,7 +242,7 @@
       .help-doc img { max-width: 100%; height: auto; display: block; margin: 24px 0;
         border: 1px solid #e6eaf1; border-radius: 8px; box-shadow: 0 2px 10px rgba(20,30,60,.08); }
     </style>
-    <script type="module" crossorigin src="/report-writer-playground/assets/index-DmJ3YoYI.js"></script>
+    <script type="module" crossorigin src="/report-writer-playground/assets/index-DudfEFWo.js"></script>
   </head>
   <body>
     <div id="app">
@@ -231,6 +256,7 @@
         </div>
         <span class="spacer"></span>
         <span class="meta" id="meta"></span>
+        <button id="themebtn" class="exbtn theme" title="Toggle dark mode">◐</button>
         <button id="helpbtn" class="exbtn help" title="Help — slides in from the right (Esc to close)">? Help</button>
         <button id="xlsxbtn" class="exbtn xlsx" title="Export the report data to Excel (.xlsx)">Excel</button>
         <button id="docxbtn" class="exbtn docx" title="Export the report to Word (.docx)">Word</button>
